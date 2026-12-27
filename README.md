@@ -2,7 +2,7 @@
 
 A small Python implementation of a simplified Chou–Fasman propensity method. It labels each residue as alpha helix (`H`), beta sheet (`E`), or coil (`C`). The project includes both a command-line version and an interactive Streamlit web app.
 
-**Live app:** after deployment, add its Streamlit Community Cloud URL here.
+**Live app:** https://chou-fasman-secondary-structure-predictor-j5zt4siurp5zsusswpcx.streamlit.app/
 
 This is an educational heuristic, not a validated structure-prediction service. It uses fixed propensity values and simplified nucleation and extension rules; predictions should not be treated as experimental structures or as a substitute for modern prediction methods. Despite the original uploaded filename, this program does not use the Biopython package.
 

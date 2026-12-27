@@ -1,21 +1,21 @@
 # Chou–Fasman Secondary Structure Predictor
 
-A small Python command-line implementation of a simplified Chou–Fasman propensity method. It labels each residue as alpha helix (`H`), beta sheet (`E`), or coil (`C`), prints a count and percentage summary, and displays a chart.
+A small Python implementation of a simplified Chou–Fasman propensity method. It labels each residue as alpha helix (`H`), beta sheet (`E`), or coil (`C`). The project includes both a command-line version and an interactive Streamlit web app.
+
+**Live app:** after deployment, add its Streamlit Community Cloud URL here.
 
 This is an educational heuristic, not a validated structure-prediction service. It uses fixed propensity values and simplified nucleation and extension rules; predictions should not be treated as experimental structures or as a substitute for modern prediction methods. Despite the original uploaded filename, this program does not use the Biopython package.
 
-## Requirements
-
-- Python 3.9 or newer
-- Matplotlib for the chart
-
-Install the dependency:
+## Run the web app
 
 ```bash
 python -m pip install -r requirements.txt
+streamlit run app.py
 ```
 
-## Usage
+The app accepts the 20 standard one-letter amino-acid codes, ignores whitespace and FASTA headers, displays a prediction and summary chart, and lets you download the result.
+
+## Run the command-line version
 
 Interactive sequence entry:
 
@@ -29,7 +29,7 @@ Pass a sequence directly:
 python chou_fasman.py MKWVTFISLL --no-plot
 ```
 
-The program accepts the 20 standard one-letter amino-acid codes. Whitespace around the sequence is removed and lowercase letters are accepted. Use `--no-plot` to skip chart display.
+Use `--no-plot` to skip chart display.
 
 ## Output labels
 

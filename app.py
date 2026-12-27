@@ -25,10 +25,10 @@ sequence_input = st.text_area(
 def clean_sequence(raw: str) -> str:
     """Remove FASTA headers and whitespace from the user-entered sequence."""
     return "".join(
-        line.strip()
+        "".join(line.split())
         for line in raw.splitlines()
         if line.strip() and not line.strip().startswith(">")
-    ).replace(" ", "").upper()
+    ).upper()
 
 
 if st.button("Predict structure", type="primary"):
@@ -51,7 +51,8 @@ if st.button("Predict structure", type="primary"):
                 column.metric(label, f"{count} ({count / len(sequence) * 100:.1f}%)")
 
             st.subheader("Residue counts")
-            st.bar_chart(counts, x_label="Predicted structure", y_label="Residue count")
+            chart_data = {"Structure": list(counts), "Residues": list(counts.values())}
+            st.bar_chart(chart_data, x="Structure", y="Residues", x_label="Predicted structure", y_label="Residue count")
 
             result_text = f">protein_sequence\n{sequence}\n>predicted_structure (H=helix, E=sheet, C=coil)\n{prediction}\n"
             st.download_button(
